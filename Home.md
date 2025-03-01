@@ -1,18 +1,23 @@
 POST /criteria - принимает критерии оценивания
 {
-    "criteria_id": 1
-     {
-     "criteria": "description", 
+    "criterias": [
+     "criteria" :{
+     "id": 1
+     "criteria_text": "description", 
      "importance": "1-10"
      }
+    ]
 }
 
 POST /exemplars - принимает эталонное дз
 {
-    {
+    "exemplars": [
+    "exemplar" :{
+    "id": 1
     "criteria_id" : 1
     "right_answer" : "answer"
     }
+    ]
 }
 
 GET /criteria/{criteria_id}
