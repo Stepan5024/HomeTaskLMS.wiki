@@ -138,7 +138,7 @@ Content-Type: application/json
 ```
 
 # Видео
-**POST /upload_homework/**
+**POST api/v1/homework/upload/video
 
 **Content-Type:** `video/mp4`
 
@@ -162,10 +162,9 @@ Response
 ```
 
 
-#### 2. Загрузка аудио
-```markdown
-**POST /upload_audio/**
 
+#### 2. Загрузка аудио
+**POST api/v1/homework/upload/audio
 **Content-Type:** `audio/mpeg`
 
 **Пример запроса:**
@@ -190,7 +189,7 @@ Response
 
 #### 3. Загрузка текста
 ```markdown
-**POST /upload_text/**
+**POST api/v1/homework/upload/text
 
 **Content-Type:** `text/plain`
 
@@ -214,25 +213,48 @@ Response
 }
 ```
 
+#### 3. Загрузка всего на свете
+```markdown
+**POST api/v1/homework/upload/multi
+
+**Content-Type:** `multipart/form-data`
+
+**Пример запроса:**
+```json
+{
+  "file": "text_file.docx",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+Response
+```json
+{
+  "status": "success",
+  "message": "Text uploaded successfully",
+  "file_path": "/uploads/text_file.docx",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
 Response
 
 ```json
-
 {
   "result": [
     {
       "criteria_id": 1,
       "explanation": "Текст содержит 2 из 3 требуемых ключевых слов. Грамматика соответствует уровню C1. Структура текста включает введение, основную часть и заключение.",
       "rate": 8,
-      "max_rate": 10,
-      "exemplar_link": "https://example.com/exemplars/text/1"
+      "max_rate": 10
     },
     {
       "criteria_id": 2,
       "explanation": "Поза говорящего соответствует требованиям, но эмоции недостаточно позитивные. Темп речи в пределах нормы.",
       "rate": 6,
-      "max_rate": 10,
-      "exemplar_link": "https://example.com/exemplars/video/2"
+      "max_rate": 10
     }
   ],
   "stats": [
