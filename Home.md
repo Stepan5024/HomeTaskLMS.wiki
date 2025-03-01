@@ -109,41 +109,164 @@ Response
 | **duration_check**   | Видео/Аудио    | Ограничение по длительности                   | `{"min_sec": 30, "max_sec": 180}`                     |
 | **structure_match**  | Текст          | Соответствие структуре (введение, аргументы, вывод) | `{"sections": ["intro", "body", "conclusion"]}`   |
 
-
-
-
-POST /criteria - принимает критерии оценивания
+```json
+POST /api/v1/courses/{course_id}/lessons/{lesson_id}/exemplars
+Content-Type: application/json
 {
- "course_id": 1,
- "lesson_id": 1
-    "criterias": [
-     "criteria" :{
-     "id": 1
-     "criteria_text": "description", 
-     "importance": "1-10"
-     }
-    ]
-}
-
-POST /exemplars - принимает эталонное дз
-{   
-    "course_id": 1
-    "lesson_id": 1
-    "exemplars": [
-    "exemplar" :{
-    "id": 1
-    "criteria_id" : 1
-    "right_answer" : "answer"
+  "exemplars": [
+    {
+      "criteria_id": 1,
+      "type": "text",
+      "model_answer": "Пример корректного текстового ответа для данного критерия.",
+      "instructions": "Ответ должен содержать четкое введение, основную часть и заключение. Обязательно использовать ключевые термины: sprint, backlog, stakeholder, а также демонстрировать глубокий анализ темы."
+    },
+    {
+      "criteria_id": 2,
+      "type": "video",
+      "model_answer": "https://example.com/video/exemplar.mp4",
+      "instructions": "Видео должно демонстрировать уверенную подачу, правильную осанку и адекватное использование жестов. Рекомендуется снимать в хорошем освещении и на нейтральном фоне, чтобы внимание было сконцентрировано на говорящем."
+    },
+    {
+      "criteria_id": 3,
+      "type": "audio",
+      "model_answer": "https://example.com/audio/exemplar.mp3",
+      "instructions": "Аудиозапись должна иметь четкую дикцию, соответствовать требуемой скорости речи (100-150 слов в минуту) и минимизировать использование слов-паразитов. Обратите внимание на интонацию и ритм."
     }
-    ]
+  ]
 }
 
-GET /criteria/{criteria_id}
+```
 
-GET /exemplars/{criteria_id}
+# Видео
+**POST /upload_homework/**
 
-POST /upload_homework/
-content_type: "video/mp4"
+**Content-Type:** `video/mp4`
+
+**Пример запроса:**
+```json
+{
+  "file": "video_file.mp4",
+  "lesson_id": 123,
+  "course_id": 456
+}
+
+Response
+```json
+{
+  "status": "success",
+  "message": "Video uploaded successfully",
+  "file_path": "/uploads/video_file.mp4",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+
+#### 2. Загрузка аудио
+```markdown
+**POST /upload_audio/**
+
+**Content-Type:** `audio/mpeg`
+
+**Пример запроса:**
+```json
+{
+  "file": "audio_file.mp3",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+Response 
+```json
+{
+  "status": "success",
+  "message": "Audio uploaded successfully",
+  "file_path": "/uploads/audio_file.mp3",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+#### 3. Загрузка текста
+```markdown
+**POST /upload_text/**
+
+**Content-Type:** `text/plain`
+
+**Пример запроса:**
+```json
+{
+  "file": "text_file.txt",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+Response
+```json
+{
+  "status": "success",
+  "message": "Text uploaded successfully",
+  "file_path": "/uploads/text_file.txt",
+  "lesson_id": 123,
+  "course_id": 456
+}
+```
+
+Response
+
+```json
+
+{
+  "result": [
+    {
+      "criteria_id": 1,
+      "explanation": "Текст содержит 2 из 3 требуемых ключевых слов. Грамматика соответствует уровню C1. Структура текста включает введение, основную часть и заключение.",
+      "rate": 8,
+      "max_rate": 10,
+      "exemplar_link": "https://example.com/exemplars/text/1"
+    },
+    {
+      "criteria_id": 2,
+      "explanation": "Поза говорящего соответствует требованиям, но эмоции недостаточно позитивные. Темп речи в пределах нормы.",
+      "rate": 6,
+      "max_rate": 10,
+      "exemplar_link": "https://example.com/exemplars/video/2"
+    }
+  ],
+  "stats": [
+    {
+      "criteria_id": 1,
+      "progress_text": "Хорошо, но можно улучшить использование терминов.",
+      "improvements": "Добавьте больше ключевых слов, таких как 'стейкхолдер'.",
+      "degradation": "Нет значительных ухудшений.",
+      "error_repeat": "Повторяющиеся ошибки: недостаток ключевых слов."
+    },
+    {
+      "criteria_id": 2,
+      "progress_text": "Средний уровень уверенности.",
+      "improvements": "Попробуйте использовать более открытые жесты.",
+      "degradation": "Эмоции недостаточно позитивные.",
+      "error_repeat": "Повторяющиеся ошибки: недостаток позитивных эмоций."
+    }
+  ],
+  "steps": [
+    {
+      "criteria_id": 1,
+      "steps_to_improve": "1. Добавьте больше ключевых слов. 2. Проверьте структуру текста."
+    },
+    {
+      "criteria_id": 2,
+      "steps_to_improve": "1. Практикуйте уверенную позу. 2. Работайте над выражением позитивных эмоций."
+    }
+  ]
+}
+```
+
+
+
+--- 
 
 return answer
 
