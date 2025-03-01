@@ -136,85 +136,9 @@ Content-Type: application/json
 
 ```
 
-# Видео
-**POST api/v1/homework/upload/video
-
-**Content-Type:** `video/mp4`
-
-**Пример запроса:**
-```json
-{
-  "file": "video_file.mp4",
-  "lesson_id": 123,
-  "course_id": 456
-}
-
-Response
-```json
-{
-  "status": "success",
-  "message": "Video uploaded successfully",
-  "file_path": "/uploads/video_file.mp4",
-  "lesson_id": 123,
-  "course_id": 456
-}
-```
-
-
-
-#### 2. Загрузка аудио
-**POST api/v1/homework/upload/audio
-**Content-Type:** `audio/mpeg`
-
-**Пример запроса:**
-```json
-{
-  "file": "audio_file.mp3",
-  "lesson_id": 123,
-  "course_id": 456
-}
-```
-
-Response 
-```json
-{
-  "status": "success",
-  "message": "Audio uploaded successfully",
-  "file_path": "/uploads/audio_file.mp3",
-  "lesson_id": 123,
-  "course_id": 456
-}
-```
-
-#### 3. Загрузка текста
+#### Загрузка всего на свете
 ```markdown
-**POST api/v1/homework/upload/text
-
-**Content-Type:** `text/plain`
-
-**Пример запроса:**
-```json
-{
-  "file": "text_file.txt",
-  "lesson_id": 123,
-  "course_id": 456
-}
-```
-
-Response
-```json
-{
-  "status": "success",
-  "message": "Text uploaded successfully",
-  "file_path": "/uploads/text_file.txt",
-  "lesson_id": 123,
-  "course_id": 456
-}
-```
-
-#### 3. Загрузка всего на свете
-```markdown
-**POST api/v1/homework/upload/multi
+**POST api/v1/homework/upload_file
 
 **Content-Type:** `multipart/form-data`
 
