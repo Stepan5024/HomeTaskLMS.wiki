@@ -18,8 +18,7 @@ Content-Type: application/json
           "type": "keyword_check",
           "weight": 0.4,
           "params": {
-            "keywords": ["спринт", "бэклог", "стейкхолдер"],
-            "min_count": 4
+            "keywords": ["спринт", "бэклог", "стейкхолдер"]
           }
         },
         {
